@@ -13,8 +13,6 @@ Each release is built by CI from a tagged commit and signed on the maintainer's 
 | `simut_vX.Y.Z-pro_*.bin` | The signed updates of the four images, for over-the-air updates. |
 | `manifest.json` | The version, the oldest version the update can start from, and the size and sha256 of each image. |
 | `language_pt-BR.lng`, `language_es-ES.lng` | The pt-BR and es-ES language packs. |
-| `lgpl_relink_<env>_X.Y.Z-pro.tar.gz` | One for each image, with `<env>` one of `pico_w_release`, `pico_w_alpha`, `pico_w_air` and `pico2_w_release`: the object files and the command that relink it against another arduino-pico core (LGPL-2.1, section 6). |
-| `lgpl_source_arduino-pico_<commit>.tar.gz` | The source of the arduino-pico core as the four images were built with it: the upstream's files at the commit whose first 12 digits the name carries, with SIMUT's changes applied, and a `SOURCE.md` that lists what differs (LGPL-2.1, section 6). About 100 MB. |
 | `licences_X.Y.Z-pro.tar.gz` | `LICENSE`, `THIRD_PARTY_NOTICES.md` and `LICENSES/` in one archive. |
 | `LICENSE`, `THIRD_PARTY_NOTICES.md` | The same two texts, loose. |
 | `history_v6.py` | The history converter. With Python 3.11 or later and `history_v5.py` in the same folder, `python3 history_v6.py --convert` turns the V5 history of a backup taken on v2.x into the H6 files that v3.0.0-pro and later read, and `--to-v5` turns it back. |
@@ -49,4 +47,4 @@ The repository is public, so anyone can download these files. The signature deci
 
 ## License
 
-SIMUT Pro is proprietary. The terms are in the `LICENSE` file that goes with every release (in Portuguese). Third-party components keep their own licenses, listed in `THIRD_PARTY_NOTICES.md`. The arduino-pico core is under the LGPL-2.1: the `lgpl_relink_*.tar.gz` files hold the object files and the command that relink an image against a modified core, and `lgpl_source_arduino-pico_*.tar.gz` holds the source of the core the images were built with, SIMUT's changes included.
+SIMUT Pro is proprietary. The terms are in the `LICENSE` file that goes with every release (in Portuguese). Third-party components keep their own licenses, listed in `THIRD_PARTY_NOTICES.md`. The system core (`simut-core`) is proprietary and built directly over the Raspberry Pi Pico SDK (BSD-3-Clause), with no LGPL-2.1 dependency.
