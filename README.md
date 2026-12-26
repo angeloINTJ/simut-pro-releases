@@ -15,8 +15,6 @@ Each release is built by CI from a tagged commit and signed on the maintainer's 
 | `language_pt-BR.lng`, `language_es-ES.lng` | The pt-BR and es-ES language packs. |
 | `licences_X.Y.Z-pro.tar.gz` | `LICENSE`, `THIRD_PARTY_NOTICES.md` and `LICENSES/` in one archive. |
 | `LICENSE`, `THIRD_PARTY_NOTICES.md` | The same two texts, loose. |
-| `history_v6.py` | The history converter. With Python 3.11 or later and `history_v5.py` in the same folder, `python3 history_v6.py --convert` turns the V5 history of a backup taken on v2.x into the H6 files that v3.0.0-pro and later read, and `--to-v5` turns it back. |
-| `history_v5.py` | The V5 module that `history_v6.py` imports. Keep the two files in one folder: they need nothing but Python 3.11 or later. |
 | `SHA256SUMS` | The sha256 of every other file of the release. |
 
 ## Check a download
@@ -40,7 +38,6 @@ grep ' FILE$' SHA256SUMS | sha256sum -c -
 - **First installation, over USB.** Hold BOOTSEL while you plug the board in, then copy the `.uf2` of your image to the drive that appears.
 - **The license key.** A SIMUT Pro image measures only with a license key issued for the board it runs on. Without one the device stays locked: it keeps its network, its web page and its console, so that a key can be installed, and it does not read its sensors, record, raise alarms or send telemetry. While locked, a device with a screen shows its serial number there; the administrator also reads it on the `/license` page, and the console's `show license` command prints it. A key is issued for that serial number and works on no other board. It is installed once, from the USB console, the Bluetooth console of the images that have one, or the `/license` page, and it never expires.
 - **Updates over the air.** Only a SIMUT Pro device accepts these images over the air. A device that runs the public edition refuses them, and a SIMUT Pro device refuses the public images, because each edition trusts only its own signing root. Do not send an image of one edition to a device of the other: the device refuses it, but a Pico W may have overwritten its filesystem by then.
-- **The history of v2.x.** From v3.0.0-pro the history is H6 only, so the history of a device that ran v2.x is converted before it is restored: run `history_v6.py --convert` on the backup taken before the update, then restore the converted backup.
 - **The fleet app.** The manifest of the latest release is at `https://github.com/angeloINTJ/simut-pro-releases/releases/latest/download/manifest.json`. The SIMUT Pro catalog of SIMUT-RX is built to read that address; no released version of SIMUT-RX reads it yet (2026-11-11).
 
 The repository is public, so anyone can download these files. The signature decides what a device accepts over the air; it does not restrict who can write an image to a board over USB. Whichever way one of these images gets to a board, the board stays locked until it has a license key of its own.
